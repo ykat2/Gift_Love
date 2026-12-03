@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Log In";
+}
+
+<style>
+    h1 {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        text-align: center;
+    }
+
+    /* gives error message red color */
+    #errorMsg {
+        color: #eb6d6d;
+        text-align: center;
+    }
+</style>
+
+<nav class="main-menu">
+    <a href="/Home/HomePage" class="menu-button">Home</a>
+    <a href="/Home/SignUpPage" class="menu-button">Sign Up</a>
+    <a href="/Home/AboutUsPage" class="menu-button">About Us</a>
+</nav>
+
+<main>
+    <section>
+        <h1 style="text-align: center;">Log In</h1>
+
+        <a href="/Home/AboutUsPage">
+            <img id="logo" class="logo-pic" src="~/images/logo.png" alt="logo-png">
+        </a>
+
+        <!-- this is a javascript validation code -->
+        <form onsubmit="return validateLogin()" novalidate>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com">
+            <br>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password">
+
+            <!-- error message when validation fails -->
+            <p id="errorMsg"></p>
+
+            <button type="submit">Log in</button>
+
+        </form>
+
+        <p style="text-align: center;">Don't have an account? <a href="/Home/SignUpPage">Sign up</a></p>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/script.js"></script>
+    <script>
+        function changeLogo() {
+            document.getElementById("logo").src = "/images/logo-hover.png";
+        }
+
+        function resetLogo() {
+            document.getElementById("logo").src = "/images/logo.png";
+        }
+
+        var logo = document.getElementById("logo");
+        logo.addEventListener("mouseover", changeLogo);
+        logo.addEventListener("mouseout", resetLogo);
+    </script>
+}

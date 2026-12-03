@@ -1,0 +1,247 @@
+body{
+  background-color: #340D0D;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
+.logo-pic{
+position: top;
+width: 500px;
+height:265px;
+align-items: center;
+}
+
+label{
+color: #F2DACE;
+justify-content: center;
+align-items: center;
+}
+
+/*this style is related to the fill in bars
+add your log in things here
+*/
+
+input[type="text"],input[type="email"],input[type="password"],input[type="tel"],input[type="number"]{
+    width: 100%;
+    padding: 8px 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    border: 2px solid #AA5E7A;
+    background-color: #F2DACE;
+    color:#340D0D;
+    border-radius: 20px;
+}
+
+/*new update: nora's push*/
+
+input[type="submit"],button[type="submit"]{
+    width: 50%; 
+    padding: 10px;
+    display: block;
+    margin: 0 auto 10px;
+    border: 2px solid #AA5E7A;
+    background-color: #AA5E7A;
+    color:#F2DACE;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+    background-color: #733232;
+}
+
+h1, p {
+    color: #F2DACE;
+}
+
+a {
+    color: #AA5E7A;
+}
+
+/*new update: yara's push*/
+
+.logo-homePage{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    height: auto;
+}
+
+/*Menues buttons*/
+
+.main-menu,.cart-icon {
+    position: absolute;
+    top: 60px;
+    left: 20px;
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.menu-button {
+    display: inline-block;
+    width: 100px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid #AA5E7A;
+    background-color: #AA5E7A;
+    color: #F2DACE;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-button:hover {
+    background-color: #733232;
+}
+
+
+
+.main-menu {
+    z-index: 10;   /* menue above logo*/
+}
+
+.logo-homePage {
+    z-index: 5;    /* logo under menue*/
+}
+
+ /*new update: Nora's push*/
+
+ .idea-section {
+    max-width: 800px;
+    margin: 180px auto 0;      
+    padding: 10px;
+    text-align: center;
+    line-height: 1.6;
+    
+}
+
+.idea-section h2 {
+    color: #F2DACE;
+}
+
+.gift-card img {
+    width: 100%;
+    max-width: 250px;
+    height: 250px;   
+    border-radius: 10px;
+}
+
+.gifts-section {
+display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 67px;
+    padding: 20px;
+}
+
+.gift-card{
+     background-color: #4a1a1a;
+    border: 2px solid #AA5E7A;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    width: 280px;
+    text-align: center;
+}
+
+.gift-card h2,
+.gift-card h3 {
+    color: #F2DACE;
+}
+
+.gift-options {
+    list-style: none;
+    text-align: left;
+    padding: 0;
+}
+
+.gift-options li {
+    margin-bottom: 10px;
+}
+
+.add-to-cart-button {
+    width: 50%;                      
+    padding: 10px;                  
+    margin-top: 10px;                
+    border: 2px solid #AA5E7A;       
+    background-color: #AA5E7A;
+    color: #F2DACE;
+    border-radius: 20px;
+    font-weight: bold; 
+    cursor: pointer;         
+}
+
+.add-to-cart-button:hover {
+    background-color: #733232;
+}
+
+/*cart icon styling*/
+.cart-icon {
+    font-size: 25px;
+}
+
+/*cart number styling*/
+.cart-count {
+    background-color: #eb6d6d;
+    color: white;
+    border-radius: 50px;
+    padding: 9px 10px;
+    font-size: 14px;
+}
+
+/* for intra linking */
+.gift-shortcut {
+    position: absolute;
+    top: 70px;
+    right: 360px;        
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+
+.story{
+    padding: 50px;
+    width: 500px;
+    font-size: larger;
+    margin: 100px;
+    line-height: 1.6;
+    color: #F2DACE;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    display: grid;
+    justify-content: center;
+}
+
+.logo-AboutUs{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    height: auto;
+}
+
+.contact-container {
+    text-align: center;
+    margin: 40px auto;
+    color: #F2DACE;
+}
+
+.contact-table {
+    margin: 0 auto;
+    width: 60%;
+    color: #F2DACE;
+}
+
+.contact-table td {
+    border: 1px solid #AA5E7A; 
+    padding: 10px;
+    text-align: center;
+}

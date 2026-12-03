@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+}
+
+<style>
+    h1 {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        text-align: center;
+    }
+</style>
+
+<nav class="main-menu">
+    <a href="/Home/HomePage" class="menu-button">Home</a>
+    <a href="/Home/LogInPage" class="menu-button">Log In</a>
+    <a href="/Home/SignUpPage" class="menu-button">Sign Up</a>
+</nav>
+
+<img id="logo" class="logo-AboutUs" src="~/images/logo.png" alt="logo-pic">
+<h1 style="z-index: 5; text-align: center;">About Us</h1>
+
+<section>
+
+    <article class="story">
+        <p style="font-size: 30px;">Welcome to Gift Love!</p>
+        We created this website to make life easier and more joyful for anyone who loves the art of gift-giving.
+        Whether you're searching for a special graduation present, a birthday surprise, or a sweet newborn gift,
+        we designed our platform to cover every important detail.
+        By combining effortless navigation with a warm, cozy layout and customizable options,
+        we strive to make your entire experience seamless, delightful, and truly memorable from start to finish.
+    </article>
+
+    <div class="contact-container">
+        <h3>Contact us at:</h3>
+        <table class="contact-table">
+            <tr>
+                <td>X:</td>
+                <td>@@itsGiftLove</td>
+            </tr>
+            <tr>
+                <td>LinkedIn:</td>
+                <td>
+                    <a href="https://www.linkedin.com/in/nora-a-775187386">Nora's</a>
+                    <a href="https://www.linkedin.com/in/yara-a-alghamdi-55933b339">Yara's</a>
+                </td>
+            </tr>
+            <tr>
+                <td>Snap:</td>
+                <td>@@GiftLoveSnapChart</td>
+            </tr>
+            <tr>
+                <td>Instagram:</td>
+                <td>@@itsGiftLove</td>
+            </tr>
+        </table>
+    </div>
+
+    <p style="font-style: italic; color:#AA5E7A; text-align: center;">this assignment is made by yara & nora</p>
+
+</section>
+
+@section Scripts {
+    <script src="~/js/script.js"></script>
+    <script>
+        function changeLogo() {
+            document.getElementById("logo").src = "/images/logo-hover.png";
+        }
+
+        function resetLogo() {
+            document.getElementById("logo").src = "/images/logo.png";
+        }
+
+        var logo = document.getElementById("logo");
+        logo.addEventListener("mouseover", changeLogo);
+        logo.addEventListener("mouseout", resetLogo);
+    </script>
+}
