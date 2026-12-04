@@ -21,7 +21,6 @@ function validateLogin() {
     }
 
     msg.textContent = "";
-    window.location.href = "HomePage.html";
     return false;
 }
 
@@ -66,8 +65,7 @@ function validateSignIn() {
     }
 
     errorMsg.textContent = "";
-    window.location.href = "HomePage.html";
-    return false;
+    return true;
 }
 
 
