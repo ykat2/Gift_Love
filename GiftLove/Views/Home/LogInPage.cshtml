@@ -44,7 +44,7 @@
             <label for="password">Password</label>
             <input type="password" id="password" name="Password" placeholder="Enter your password">
             
-			<!-- remember me checkbox -->
+            <!-- remember me checkbox -->
             <br>
             <label>
                 <input type="checkbox" name="RememberMe" value="true"> Remember me
@@ -58,6 +58,15 @@
         </form>
 
         <p style="text-align: center;">Don't have an account? <a href="/Home/SignUpPage">Sign up</a></p>
+
+
+        <div style="border: 1px solid #ccc; padding: 12px; margin-top: 15px;">
+            <h3>Session Values</h3>
+            <p>@ViewBag.SessionId</p>
+            <p>@ViewBag.sessionUserEmail</p>
+        </div>
+
+
     </section>
 </main>
 
