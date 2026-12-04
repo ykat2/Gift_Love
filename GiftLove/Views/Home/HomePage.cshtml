@@ -28,6 +28,25 @@
     <a href="#newborn">Newborn</a>
 </nav>
 
+
+<!-- confirmation message after login -->
+@if (TempData["Message"] != null)
+{
+    <div id="loginMessage" style="background-color:#b5627f; color:#ffffff; padding:12px; text-align:center; border:1px solid #f0d5dc; margin-top:40px;">
+        @TempData["Message"]
+    </div>
+}
+
+<!--logout botton shows only when user is logged in  -->
+@if (ViewBag.sessionUserName != null)
+{
+    <div style="text-align:center; margin-top:30px;">
+        <a asp-controller="Home" asp-action="Logout" style="background-color:#b5627f; color:#ffffff; padding:8px 20px; border-radius:20px; text-decoration:none; font-weight:bold;">Log Out</a>
+    </div>
+}
+
+
+
 <section class="idea-section">
     <h2>
         Gift Love lets you pick an occasion such as graduation, birthday, or a newborn, customize your gift box with

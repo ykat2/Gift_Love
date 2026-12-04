@@ -21,7 +21,7 @@ function validateLogin() {
     }
 
     msg.textContent = "";
-    return false;
+    return true;
 }
 
 function validateSignIn() {
