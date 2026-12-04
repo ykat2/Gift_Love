@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "Log In";
 }
 
@@ -29,17 +29,23 @@
             <img id="logo" class="logo-pic" src="~/images/logo.png" alt="logo-png">
         </a>
 
+        @if (TempData["Message"] != null)
+        {
+            <p style="text-align: center;">@TempData["Message"]</p> <!--receiving and processing data from forms-->
+        }
+
         <!-- this is a javascript validation code -->
-        <form onsubmit="return validateLogin()" novalidate>
+        <form action="/Home/LogInPage" method="post" onsubmit="return validateLogin()" novalidate>
+            @Html.AntiForgeryToken()
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="example@email.com">
+            <input type="email" id="email" name="Email" placeholder="example@email.com">
             <br>
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter your password">
+            <input type="password" id="password" name="Password" placeholder="Enter your password">
 
             <!-- error message when validation fails -->
-            <p id="errorMsg"></p>
+            <p id="errorMsg">@ViewBag.Error</p>
 
             <button type="submit">Log in</button>
 
