@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "Sign Up";
 }
 
@@ -24,25 +24,28 @@
     <img id="logo" class="logo-pic" src="~/images/logo.png" alt="logo-png">
 </a>
 
-<!-- this is a javascript validation code -->
-<form onsubmit="return validateSignIn()" novalidate>
+<!-- this is a javascript validation code 
+    also here is the form changes for assignment 2 asp.net
+-->
+<form action="/Home/SignUpPage" method="post" onsubmit="return validateSignIn()" novalidate>
+    @Html.AntiForgeryToken() 
     <label>Enter Your Name: </label><br>
-    <input type="text" id="name" name="name" size="30" maxlength="50" placeholder="your name..."><br>
+    <input type="text" id="name" name="Name" size="30" maxlength="50" placeholder="your name..."><br>
 
     <label>Enter Your Email: </label><br>
-    <input type="email" id="email" name="email" placeholder="your email..."><br>
+    <input type="email" id="email" name="Email" placeholder="your email..."><br>
 
     <label>Enter Your Phone Number: </label><br>
-    <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+966..." pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required><br>
+    <input type="tel" id="phoneNumber" name="PhoneNumber" placeholder="+966..." pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required><br>
 
     <label>How Old Are You? </label><br>
-    <input type="number" id="age" name="age" placeholder="enter your age" min="10" max="80"><br>
+    <input type="number" id="age" name="Age" placeholder="enter your age" min="10" max="80"><br>
 
     <label>Enter Your Password: </label><br>
-    <input type="password" id="password" name="password" placeholder="your password..."><br>
+    <input type="password" id="password" name="Password" placeholder="your password..."><br>
 
     <!-- error message when validation fails -->
-    <p id="errorMsg"></p>
+    <p id="errorMsg">@ViewBag.Error</p>
 
     <input type="submit" name="sign-in" value="Sign in"><br>
 </form>
