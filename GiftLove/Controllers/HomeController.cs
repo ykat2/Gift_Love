@@ -13,6 +13,38 @@ namespace GiftLove.Controllers
             _context = context;
         }
 
+        public IActionResult SetCookies(string cookieName, string cookieValue)
+        {
+            CookieOptions options = new CookieOptions
+            {
+                Expires = DateTime.Now.AddDays(15),
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict
+            };
+
+            Response.Cookies.Append(cookieName, cookieValue, options);
+            return Ok("Cookies has been set.");
+        }
+
+        private void SyncCookiesAndSession()
+        {
+            var sessionUserName = HttpContext.Session.GetString("UserName");
+            if (string.IsNullOrEmpty(sessionUserName))
+            {
+                sessionUserName = "guest";
+                HttpContext.Session.SetString("UserName", sessionUserName);
+            }
+
+            SetCookies("userName", sessionUserName);
+            SetCookies("browserName", Request.Headers["User-Agent"].ToString());
+
+            ViewBag.sessionUserName = sessionUserName;
+            ViewBag.SessionId = HttpContext.Session.Id;
+            ViewBag.sessionUserEmail = HttpContext.Session.GetString("UserEmail") ?? "guest";
+            ViewBag.Cookies = Request.Cookies.ToDictionary(c => c.Key, c => c.Value);
+        }
+
         public IActionResult Index()
         {
             return RedirectToAction("HomePage");
@@ -20,11 +52,9 @@ namespace GiftLove.Controllers
 
         public IActionResult HomePage()
         {
-            // get user name from session
-            ViewBag.sessionUserName = HttpContext.Session.GetString("UserName");
+            SyncCookiesAndSession();
             return View();
         }
-
 
         // delete session and back to home page
         public IActionResult Logout()
@@ -36,6 +66,7 @@ namespace GiftLove.Controllers
         [HttpGet]
         public IActionResult LogInPage()
         {
+            SyncCookiesAndSession();
             // read email from cookie
             ViewBag.rememberedEmail = Request.Cookies["RememberedEmail"];
             return View();
@@ -48,6 +79,8 @@ namespace GiftLove.Controllers
             if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
             {
                 ViewBag.Error = "Please enter your email and password.";
+                SyncCookiesAndSession();
+                ViewBag.rememberedEmail = Request.Cookies["RememberedEmail"];
                 return View();
             }
 
@@ -57,24 +90,24 @@ namespace GiftLove.Controllers
             if (existingUser == null)
             {
                 ViewBag.Error = "Invalid email or password.";
+                SyncCookiesAndSession();
+                ViewBag.rememberedEmail = Request.Cookies["RememberedEmail"];
                 return View();
             }
 
             // save user in session
             HttpContext.Session.SetString("UserId", existingUser.Id.ToString());
             HttpContext.Session.SetString("UserName", existingUser.Name);
+            HttpContext.Session.SetString("UserEmail", existingUser.Email);
+
+            // update cookies upon login
+            SetCookies("userName", existingUser.Name);
+            SetCookies("browserName", Request.Headers["User-Agent"].ToString());
 
             // save email in cookie if remember me is checked
             if (RememberMe == "true")
             {
-                CookieOptions options = new CookieOptions
-                {
-                    Expires = DateTime.Now.AddDays(15),
-                    HttpOnly = true,
-                    Secure = true,
-                    SameSite = SameSiteMode.Strict
-                };
-                Response.Cookies.Append("RememberedEmail", existingUser.Email, options);
+                SetCookies("RememberedEmail", existingUser.Email);
             }
             else
             {
