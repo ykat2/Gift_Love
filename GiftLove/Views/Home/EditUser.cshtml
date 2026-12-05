@@ -1,0 +1,33 @@
+﻿@model GiftLove.Models.User
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div style="max-width: 500px; margin: 40px auto; padding: 25px; background-color: rgba(255,255,255,0.08); border-radius: 12px; color: #fff;">
+    <h2>Edit User</h2>
+
+    <form asp-controller="Home" asp-action="EditUser" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Name" style="display: block; margin-bottom: 5px;">Name</label>
+            <input asp-for="Name" style="width: 100%; padding: 8px; border-radius: 6px; border: none;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Email" style="display: block; margin-bottom: 5px;">Email</label>
+            <input asp-for="Email" style="width: 100%; padding: 8px; border-radius: 6px; border: none;" />
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label asp-for="Password" style="display: block; margin-bottom: 5px;">Password</label>
+            <input asp-for="Password" style="width: 100%; padding: 8px; border-radius: 6px; border: none;" />
+        </div>
+
+        <button type="submit" style="background-color: #a8647c; color: #fff; border: none; padding: 10px 22px; border-radius: 20px; cursor: pointer;">
+            Save Changes
+        </button>
+        <a asp-controller="Home" asp-action="UsersList" style="color: #f3c6d3; margin-left: 15px;">Cancel</a>
+    </form>
+</div>
