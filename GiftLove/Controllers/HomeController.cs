@@ -53,6 +53,9 @@ namespace GiftLove.Controllers
         public IActionResult HomePage()
         {
             SyncCookiesAndSession();
+
+            ViewBag.IsAdmin = HttpContext.Session.GetString("UserRole") == "Admin";
+
             return View();
         }
 
@@ -99,6 +102,13 @@ namespace GiftLove.Controllers
             HttpContext.Session.SetString("UserId", existingUser.Id.ToString());
             HttpContext.Session.SetString("UserName", existingUser.Name);
             HttpContext.Session.SetString("UserEmail", existingUser.Email);
+
+
+            string role = existingUser.Email.Equals("admin@giftlove.com", StringComparison.OrdinalIgnoreCase)
+            ? "Admin"
+            : "User";
+            HttpContext.Session.SetString("UserRole", role);
+
 
             // update cookies upon login
             SetCookies("userName", existingUser.Name);
