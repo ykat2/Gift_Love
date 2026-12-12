@@ -45,6 +45,13 @@ namespace GiftLove.Controllers
             ViewBag.Cookies = Request.Cookies.ToDictionary(c => c.Key, c => c.Value);
         }
 
+        // check if the logged in user is admin
+        private bool IsAdmin()
+        {
+            return HttpContext.Session.GetString("UserRole") == "Admin";
+        }
+
+
         public IActionResult Index()
         {
             return RedirectToAction("HomePage");
@@ -145,6 +152,13 @@ namespace GiftLove.Controllers
                 return View(user);
             }
 
+            // this checks if email already exists
+            if (_context.Users.Any(u => u.Email == user.Email))
+            {
+                ViewBag.Error = "This email is already registered.";
+                return View(user);
+            }
+
             _context.Users.Add(user);
             _context.SaveChanges();
 
@@ -156,6 +170,11 @@ namespace GiftLove.Controllers
         [HttpGet]
         public IActionResult UsersList(string? searchTerm)
         {
+            if (!IsAdmin())
+            {
+                TempData["Message"] = "Access denied. Page admins only, please log in.";
+                return RedirectToAction(nameof(LogInPage));
+            }
             var users = _context.Users.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(searchTerm))
@@ -173,6 +192,10 @@ namespace GiftLove.Controllers
         [HttpGet]
         public IActionResult EditUser(int id)
         {
+            if (!IsAdmin())
+            {
+                return RedirectToAction(nameof(LogInPage));
+            }
             var user = _context.Users.Find(id);
             if (user == null)
             {
@@ -186,8 +209,18 @@ namespace GiftLove.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult EditUser(User user)
         {
+            if (!IsAdmin())
+            {
+                return RedirectToAction(nameof(LogInPage));
+            }
             if (!ModelState.IsValid)
             {
+                return View(user);
+            }
+            // check if email is used by another user
+            if (_context.Users.Any(u => u.Email == user.Email && u.Id != user.Id))
+            {
+                ViewBag.Error = "This email is already used by another user.";
                 return View(user);
             }
 
@@ -203,6 +236,10 @@ namespace GiftLove.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteUser(int id)
         {
+            if (!IsAdmin())
+            {
+                return RedirectToAction(nameof(LogInPage));
+            }
             var user = _context.Users.Find(id);
             if (user != null)
             {

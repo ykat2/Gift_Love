@@ -6,9 +6,33 @@
 <div style="max-width: 500px; margin: 40px auto; padding: 25px; background-color: rgba(255,255,255,0.08); border-radius: 12px; color: #fff;">
     <h2>Edit User</h2>
 
+  
+    @if (ViewBag.Error != null)
+    {
+        <p style="color: #ff8a8a; font-weight: bold;">@ViewBag.Error</p>
+        
+    }
+
+
+
+
+
+    <div asp-validation-summary="All" style="color: #ff8a8a;"></div>
+
+
+
+
+
+
+
+
     <form asp-controller="Home" asp-action="EditUser" method="post">
         @Html.AntiForgeryToken()
+
+        @* keep Id , PhoneNumber, Age values when editing *@
         <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="PhoneNumber" />
+        <input type="hidden" asp-for="Age" />
 
         <div style="margin-bottom: 15px;">
             <label asp-for="Name" style="display: block; margin-bottom: 5px;">Name</label>

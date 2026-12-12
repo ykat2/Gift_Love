@@ -245,3 +245,105 @@ display: flex;
     padding: 10px;
     text-align: center;
 }
+
+/* FAQ accordion */
+.accordion {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.accordion-btn {
+    width: 100%;
+    background-color: #a8647c;
+    color: #fff;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    border: none;
+    padding: 14px;
+    margin-top: 8px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    .accordion-btn:hover {
+        background-color: #4a1a1a;
+    }
+
+.accordion-panel {
+    display: none;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.08);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    border-radius: 0 0 10px 10px;
+}
+
+/* smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* responsive design for phones */
+@media (max-width: 768px) {
+
+    /* logo, menu, cart and shortcuts under each other */
+    .logo-homePage,
+    .logo-AboutUs,
+    .main-menu,
+    .cart-icon,
+    .gift-shortcut {
+        position: static;
+    }
+
+    /* logo in the center and become smaller */
+    .logo-homePage,
+    .logo-AboutUs {
+        display: block;
+        width: 200px;
+        margin: 10px auto;
+    }
+
+    /* menu buttons and gift shortcuts go under each other if there is no space */
+    .main-menu,
+    .gift-shortcut {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 10px auto;
+    }
+
+    /* less space above the idea text */
+    .idea-section {
+        margin-top: 20px;
+    }
+
+    /* about us text takes the screen width */
+    .story {
+        width: auto;
+        margin: 10px;
+        padding: 15px;
+    }
+
+    /* images never go wider than the screen */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* tables, forms and FAQ take the full width */
+    table, form, .accordion, .contact-table {
+        width: 95%;
+        margin: 10px auto;
+    }
+
+    /* smaller text */
+    h1 {
+        font-size: 26px;
+    }
+
+    body {
+        font-size: 15px;
+    }
+}

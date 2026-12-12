@@ -13,6 +13,7 @@
     <a href="/Home/HomePage" class="menu-button">Home</a>
     <a href="/Home/LogInPage" class="menu-button">Log In</a>
     <a href="/Home/SignUpPage" class="menu-button">Sign Up</a>
+    <a href="#faq" class="menu-button">FAQ</a>
 </nav>
 
 <img id="logo" class="logo-AboutUs" src="~/images/logo.png" alt="logo-pic">
@@ -54,7 +55,35 @@
         </table>
     </div>
 
-    <p style="font-style: italic; color:#AA5E7A; text-align: center;">this assignment is made by yara & nora</p>
+
+
+
+    <!-- FAQ accordion -->
+    <h2 id="faq" style="text-align: center; color: #fff; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; margin-top: 90px;">Frequently Asked Questions</h2>    <div class="accordion">
+        <button class="accordion-btn">How do I customize a gift?</button>
+        <div class="accordion-panel">
+            <p>Choose the items you like from the list under each gift, then click Add to Cart.</p>
+        </div>
+
+        <button class="accordion-btn">Which occasions do you offer gifts for?</button>
+        <div class="accordion-panel">
+            <p>We offer gift boxes for graduations, birthdays, and newborn babies.</p>
+        </div>
+
+        <button class="accordion-btn">Do I need an account?</button>
+        <div class="accordion-panel">
+            <p>Yes, sign up with your email to log in and use all features of Gift Love.</p>
+        </div>
+
+        <button class="accordion-btn">Who made this website?</button>
+        <div class="accordion-panel">
+            <p>Yara & Nora</p>
+        </div>
+
+    </div>
+
+<p style="font-style: italic; color:#AA5E7A; text-align: center;">this assignment is made by yara & nora</p>
+
 
 </section>
 
@@ -72,5 +101,26 @@
         var logo = document.getElementById("logo");
         logo.addEventListener("mouseover", changeLogo);
         logo.addEventListener("mouseout", resetLogo);
+
+        // if the question is clicked FAQ accordion shows or hides the answer
+
+        var accordionButtons = document.querySelectorAll(".accordion-btn");
+
+        for (var i = 0; i < accordionButtons.length; i++) {
+            accordionButtons[i].addEventListener("click", function () {
+                var panel = this.nextElementSibling;
+                if (panel.style.display === "block") {
+                    panel.style.display = "none";
+                } else {
+                    panel.style.display = "block";
+                }
+            });
+        }
+
+
+
+
     </script>
 }
+
+
